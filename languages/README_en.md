@@ -13,10 +13,10 @@ A lightweight browser extension that extracts all hyperlinks from any webpage, w
 | Feature | Description |
 |---------|-------------|
 | 🔍 **One-Click Scan** | Extract all `<a>` links from the current page — including open shadow roots and nested same-origin iframes; cross-origin iframes are scanned frame by frame |
-| 🖼️ **Asset Coverage** | Optional switch also collects `img`, `script`, stylesheets, icons, `iframe` and media sources, so a 404 image or a dead script shows up instead of hiding behind a healthy `<a>` |
+| 🖼️ **Asset Coverage** | **Pro:** optional switch also collects `img`, `script`, stylesheets, icons, `iframe` and media sources, so a 404 image or a dead script shows up instead of hiding behind a healthy `<a>` |
 | 🏷️ **rel Attributes** | Records `rel` on every link and surfaces `nofollow` / `sponsored` / `ugc`, plus flags `target="_blank"` without `rel="noopener"` |
 | 📡 **Real-Time DOM Monitor** | Picks up links added while you scroll (SPA, infinite scroll) |
-| 🔎 **Smart Filter** | Keyword include/exclude filters, column sorting; filter anchor & JS pseudo-links; distinguish internal/external; **dofollow-only** view for external link audits |
+| 🔎 **Smart Filter** | Keyword include/exclude filters, column sorting; filter anchor & JS pseudo-links; distinguish internal/external; **dofollow-only** external links, **nofollow / sponsored / ugc** links, and **missing noopener** links for external link audits |
 | 💾 **Saved Filter Presets** | Name the current filter combination and reuse it in one click (stored locally) |
 | 📋 **Multi-Format Copy** | Copy filtered links as plain URLs, Markdown, HTML `<a>` list or JSON Lines (free) |
 | 🌐 **Open in Tabs** | Open filtered links in background tabs with an adjustable delay (free) |
@@ -24,13 +24,13 @@ A lightweight browser extension that extracts all hyperlinks from any webpage, w
 | 🔢 **Occurrence Count** | Tracks how many times each URL appears on the page |
 | 📥 **JSON / TXT Export** | Structured JSON file & plain URL list (free) |
 | 📥 **CSV Export** | UTF-8 BOM encoding — compatible with Excel/WPS (free) |
-| 🩺 **Link Audit** | Checks HTTP status of filtered links and flags broken, blocked, redirected and unreachable URLs, plus dead anchors (a `#fragment` with no matching id) and slow links (2 s or longer); every link on the page is free and unlimited, with a free CSV report (⭐ Pro: batch audit across up to 200 pages + one combined CSV report) |
+| 🩺 **Link Audit** | Checks HTTP status of filtered links and flags broken, blocked, redirected and unreachable URLs, plus dead anchors (a `#fragment` with no matching id) and slow links (2 s or longer); links on a page are checked free — up to 2,000 per run, then Continue for the rest — with a free CSV report (⭐ Pro: batch audit across up to 200 pages + one combined CSV report) |
 | 🎯 **No False Positives** | Servers that answer `HEAD` with 404 while `GET` works fine are re-verified with `GET`, so a working link is never reported as dead |
 | 🚦 **Polite Crawling** | Outbound requests are rate-limited and back off automatically on HTTP 429, so auditing a large page does not look like an attack |
 | 🔒 **Local-Only Data** | Scan results live in browser memory only (cleared when the page closes); saved filter presets and UI preferences stay in this browser's localStorage and are never uploaded |
 | 🌍 **Multi-Language** | Supports English, Chinese, Japanese, German, Spanish, French |
 | 🌙 **Dark Mode** | Follows your system theme automatically |
-| ⚡ **Lightweight** | Pure vanilla JavaScript, zero dependencies, < 100KB package |
+| ⚡ **Lightweight** | Pure vanilla JavaScript, zero dependencies, about 110 KB package |
 | 🏗️ **Manifest V3** | Uses `activeTab` + `scripting` + `storage` + `contextMenus` — minimal permissions |
 
 ---
@@ -39,10 +39,10 @@ A lightweight browser extension that extracts all hyperlinks from any webpage, w
 
 | Plan | Features |
 |------|----------|
-| **Free** | Scan links (including shadow roots and iframes), optional asset scanning (images, scripts, stylesheets, iframes, media), rel / nofollow / noopener detection, real-time DOM monitor, search & filter, saved filter presets, multi-format copy, open in tabs, TXT / JSON / CSV export, dark mode, Link Audit of every link on the page (unlimited, CSV report included) |
-| **⭐ Pro** | Batch audit — check every link across up to 200 pages per run, from a pasted URL list or a sitemap; export one combined CSV report with status codes, redirect targets and response times; anchors that point into other pages of the same batch are validated too |
+| **Free** | Scan links (including shadow roots and iframes), rel / nofollow / noopener detection, real-time DOM monitor, search & filter, saved filter presets, multi-format copy, open in tabs, TXT / JSON / CSV export, dark mode, and a full single-page Link Audit (free, up to 2,000 links per run — Continue for the rest — CSV report included) |
+| **⭐ Pro** | **Asset scanning** (images, scripts, stylesheets, iframes, media), **sitemap auto-discovery** (from robots.txt or /sitemap.xml by entering a site address), and **batch audit** — check every link across up to 200 pages per run from a pasted URL list, a sitemap URL or a site address; full sortable report with slow links, failed-page list, JSON/CSV export, saved history (last 5 runs), resume and run-to-run comparison; cross-page anchors are validated too |
 
-All core features, **TXT / JSON / CSV export** and the **Link Audit of a single page** (with its CSV report) are free forever. **Batch audit across many pages** requires a VKT Pro license.
+All core features, **TXT / JSON / CSV export** and the **Link Audit of a single page** (up to 2,000 links per run, then Continue for the rest, with its CSV report) are free. **Asset scanning, sitemap auto-discovery and batch audit across many pages** require a Pro license.
 
 > License activation is **optional**. The free tier works fully without it.
 
@@ -90,7 +90,7 @@ All core features, **TXT / JSON / CSV export** and the **Link Audit of a single 
    - 💾 Save this filter combination as a named preset (💾) and reuse it in one click later
    - 🌐 Open the filtered links in background tabs (🌐) with an adjustable delay
 7. **Copy or Export** — copy links as plain URLs, Markdown, HTML or JSON Lines (free), export TXT / JSON / CSV with occurrence counts (free)
-8. **Run Link Audit** — check HTTP status of the filtered links and spot broken, blocked, redirected and unreachable URLs; the whole page is free and unlimited, Pro adds batch audit across up to 200 pages with a combined CSV report
+8. **Run Link Audit** — check HTTP status of the filtered links and spot broken, blocked, redirected and unreachable URLs; a page is free — up to 2,000 links per run, then Continue for the rest; Pro adds batch audit across up to 200 pages with a combined CSV report. On the results page, 🗺 **Scan sitemap** jumps straight to the sitemap tab, and 🕘 **History** reopens saved runs, resumes interrupted ones and lets you pick any earlier run in Compare with
 
 > **⚠️ CSV Export Notice:** Exported CSV files are saved to your local device disk. These files are managed by you; the extension does not control their lifecycle. Please manually delete exported files when no longer needed.
 

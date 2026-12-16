@@ -18,7 +18,7 @@ La mayoría de herramientas de extracción de enlaces son servicios online que r
 | 🖼️ **Detección de recursos** | Un interruptor opcional recoge también `img`, `script`, hojas de estilo, iconos, `iframe` y medios, para que una imagen rota o un script 404 no queden ocultos tras un `<a>` correcto |
 | 🏷️ **Atributos rel** | Registra `rel` en cada enlace y muestra `nofollow` / `sponsored` / `ugc`, además de marcar `target="_blank"` sin `rel="noopener"` |
 | 📡 **Monitorización DOM en tiempo real** | Captura los enlaces que se añaden al desplazarte (SPA, scroll infinito) |
-| 🔎 **Filtrado inteligente** | Filtros por inclusión/exclusión de palabras clave, ordenación por columnas; filtra enlaces ancla y pseudo-enlaces JS; distingue interno/externo; vista **solo dofollow** para auditorías de enlaces externos |
+| 🔎 **Filtrado inteligente** | Filtros por inclusión/exclusión de palabras clave, ordenación por columnas; filtra enlaces ancla y pseudo-enlaces JS; distingue interno/externo; enlaces externos **solo dofollow**, enlaces con **nofollow / sponsored / ugc** y enlaces **sin noopener** para auditorías de enlaces externos |
 | 💾 **Filtros guardados** | Asigna un nombre a la combinación de filtros actual y reutilízala con un clic (guardado localmente) |
 | 📋 **Copia en varios formatos** | Copia los enlaces filtrados como lista de URLs, Markdown, lista HTML `<a>` o JSON Lines (gratis) |
 | 🌐 **Abrir en pestañas** | Abre los enlaces filtrados en pestañas de fondo con retardo ajustable (gratis) |
@@ -26,13 +26,13 @@ La mayoría de herramientas de extracción de enlaces son servicios online que r
 | 🔢 **Conteo de apariciones** | Registra cuántas veces aparece cada URL en la página |
 | 📥 **Exportación JSON / TXT** | Archivo JSON estructurado y lista de URLs (gratis) |
 | 📥 **Exportación CSV** | Codificación UTF-8 BOM — compatible con Excel/WPS (gratis) |
-| 🩺 **Revisión de enlaces** | Comprueba el estado HTTP de los enlaces y marca enlaces rotos, bloqueados, redirigidos e inaccesibles, además de anclas muertas (`#fragment` sin id correspondiente) y enlaces lentos (2 s o más); todos los enlaces de una página son gratis y sin límite, con informe CSV gratuito (⭐ Pro: auditoría por lotes de hasta 200 páginas + un informe CSV combinado) |
+| 🩺 **Revisión de enlaces** | Comprueba el estado HTTP de los enlaces y marca enlaces rotos, bloqueados, redirigidos e inaccesibles, además de anclas muertas (`#fragment` sin id correspondiente) y enlaces lentos (2 s o más); los enlaces de una página se revisan gratis (hasta 2.000 por ejecución; «Continuar» para el resto), con informe CSV gratuito (⭐ Pro: auditoría por lotes de hasta 200 páginas + un informe CSV combinado) |
 | 🎯 **Sin falsos positivos** | Los servidores que responden 404 a `HEAD` pero funcionan con `GET` se verifican de nuevo con `GET`, así un enlace vivo nunca se marca como roto |
 | 🚦 **Rastreo respetuoso** | Las peticiones salientes están limitadas y se retiran automáticamente ante HTTP 429, para que auditar una página grande no parezca un ataque |
 | 🔒 **Datos solo locales** | Los resultados del escaneo solo viven en la memoria del navegador (se borran al cerrar la página); los filtros guardados y las preferencias de interfaz se guardan en el localStorage de este navegador y nunca se suben |
 | 🌍 **Multi-idioma** | Soporta inglés, chino, japonés, alemán, español y francés |
 | 🌙 **Modo oscuro** | Sigue automáticamente el tema del sistema |
-| ⚡ **Ligera** | JavaScript vanilla puro, cero dependencias, paquete de menos de 100 KB |
+| ⚡ **Ligera** | JavaScript vanilla puro, cero dependencias, paquete de unos 110 KB |
 | 🏗️ **Manifest V3** | Usa `activeTab` + `scripting` + `storage` + `contextMenus` — permisos mínimos |
 
 ---
@@ -41,10 +41,10 @@ La mayoría de herramientas de extracción de enlaces son servicios online que r
 
 | Plan | Funcionalidades |
 |------|----------|
-| **Gratis** | Escanear enlaces (incluidos shadow roots e iframes), detección opcional de recursos (imágenes, scripts, hojas de estilo, iframes, medios), detección de rel / nofollow / noopener, monitorización DOM en tiempo real, buscar y filtrar, filtros guardados, copia en varios formatos, abrir en pestañas, exportación TXT / JSON / CSV, modo oscuro, revisión de todos los enlaces de una página (sin límite, con informe CSV) |
-| **⭐ Pro** | Auditoría por lotes — revisa todos los enlaces de hasta 200 páginas por ejecución, desde una lista de URL pegada o un sitemap; exporta un informe CSV combinado con códigos de estado, destinos de redirección y tiempos de respuesta; también valida las anclas que apuntan a otras páginas del mismo lote |
+| **Gratis** | Escanear enlaces (incluidos shadow roots e iframes), detección de rel / nofollow / noopener, monitorización DOM en tiempo real, buscar y filtrar, filtros guardados, copia en varios formatos, abrir en pestañas, exportación TXT / JSON / CSV, modo oscuro, revisión de todos los enlaces de una página (gratis, hasta 2.000 enlaces por ejecución, «Continuar» para el resto, con informe CSV) |
+| **⭐ Pro** | **Escaneo de recursos** (imágenes, scripts, hojas de estilo, iframes, medios), **búsqueda automática de sitemaps** (encuentra robots.txt o /sitemap.xml desde la dirección del sitio) y **auditoría por lotes** — revisa enlaces de hasta 200 páginas por ejecución desde una lista de URL, la URL de un sitemap o la dirección del sitio; informe completo ordenable con enlaces lentos, lista de páginas fallidas, exportación JSON/CSV, historial (últimas 5 ejecuciones), reanudación y comparación; también valida anclas entre páginas |
 
-Todas las funcionalidades principales, la **exportación TXT / JSON / CSV** y la **revisión de enlaces de una sola página** (con informe CSV) son gratuitas para siempre. La **auditoría por lotes en varias páginas** requiere una licencia VKT Pro.
+Todas las funcionalidades principales, la **exportación TXT / JSON / CSV** y la **revisión de enlaces de una sola página** (hasta 2.000 enlaces por ejecución, «Continuar» para el resto, con informe CSV) son gratuitas. El **escaneo de recursos, la búsqueda automática de sitemaps y la auditoría por lotes en varias páginas** requieren una licencia Pro.
 
 - 🛒 Obtener licencia: `https://annmax1983.com/checkout?plugin=linkharvest`
 - ⚙ Activarla: abre el popup de LinkHarvest → haz clic en el botón **⚙** → introduce tu clave de licencia.
@@ -97,7 +97,7 @@ Todas las funcionalidades principales, la **exportación TXT / JSON / CSV** y la
    - 💾 Guarda esa combinación de filtros como preajuste con nombre y reutilízala con un clic
    - 🌐 Abre los enlaces filtrados en pestañas de fondo con retardo ajustable
 7. **Copiar o exportar** — copia enlaces como URLs, Markdown, HTML o JSON Lines (gratis), exporta TXT / JSON / CSV con conteo de apariciones (gratis)
-8. **Ejecutar revisión de enlaces** — comprueba el estado HTTP de los enlaces filtrados y detecta enlaces rotos, bloqueados, redirigidos e inaccesibles; una página es gratis y sin límite, Pro añade auditoría por lotes de hasta 200 páginas con un informe CSV combinado
+8. **Ejecutar revisión de enlaces** — comprueba el estado HTTP de los enlaces filtrados y detecta enlaces rotos, bloqueados, redirigidos e inaccesibles; una página es gratis (hasta 2.000 enlaces por ejecución; «Continuar» para el resto). Pro añade auditoría por lotes de hasta 200 páginas (lista de URL, sitemap o dirección del sitio con búsqueda automática de sitemap) con informe ordenable, enlaces lentos, lista de páginas fallidas, exportación JSON/CSV, historial, reanudación y comparación. En la página de resultados, 🗺 **Escanear sitemap** abre directamente la pestaña sitemap, y 🕘 **Historial** reabre ejecuciones guardadas, reanuda las interrumpidas (Continuar arriba en el informe) y permite elegir cualquier ejecución anterior en «Comparar con»
 
 ---
 

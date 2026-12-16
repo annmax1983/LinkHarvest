@@ -18,7 +18,7 @@ Die meisten Link-Extraktions-Tools sind Online-Dienste, die den Seiteninhalt hoc
 | 🖼️ **Ressourcen-Erfassung** | Optionaler Schalter erfasst zusätzlich `img`, `script`, Stylesheets, Icons, `iframe` und Medien — ein defektes Bild oder ein 404-Skript bleibt nicht länger hinter einem gesunden `<a>` verborgen |
 | 🏷️ **rel-Attribute** | Zeichnet `rel` bei jedem Link auf und zeigt `nofollow` / `sponsored` / `ugc`; markiert `target="_blank"` ohne `rel="noopener"` |
 | 📡 **Echtzeit-DOM-Überwachung** | Erfasst auch nachträglich hinzugefügte Links (SPA, Infinite Scroll) |
-| 🔎 **Intelligenter Filter** | Keyword Ein-/Ausschluss-Filter, Spaltensortierung; Anchor & JS-Pseudo-Links filtern; intern/extern unterscheiden; **Nur-dofollow**-Ansicht für externe Link-Audits |
+| 🔎 **Intelligenter Filter** | Keyword Ein-/Ausschluss-Filter, Spaltensortierung; Anchor & JS-Pseudo-Links filtern; intern/extern unterscheiden; **Nur-Dofollow**-Fremdlinks, Links mit **nofollow / sponsored / ugc** und Links **ohne noopener** für externe Link-Audits |
 | 💾 **Gespeicherte Filter** | Aktuelle Filterkombination benennen und später per Klick erneut anwenden (lokal gespeichert) |
 | 📋 **Kopieren in mehreren Formaten** | Gefilterte Links als URL-Liste, Markdown, HTML-`<a>`-Liste oder JSON Lines kopieren (kostenlos) |
 | 🌐 **In Tabs öffnen** | Gefilterte Links nacheinander in Hintergrund-Tabs öffnen, Verzögerung einstellbar (kostenlos) |
@@ -26,13 +26,13 @@ Die meisten Link-Extraktions-Tools sind Online-Dienste, die den Seiteninhalt hoc
 | 🔢 **Häufigkeitszähler** | Zählt, wie oft jede URL auf der Seite erscheint |
 | 📥 **JSON-/TXT-Export** | Strukturierte JSON-Datei & URL-Liste (kostenlos) |
 | 📥 **CSV-Export** | UTF-8 BOM-Kodierung — kompatibel mit Excel/WPS (kostenlos) |
-| 🩺 **Link-Prüfung** | Prüft den HTTP-Status der Links und markiert defekte, blockierte, weitergeleitete und nicht erreichbare Links, dazu tote Anker (`#fragment` ohne passende id) und langsame Links (ab 2 s); alle Links einer Seite kostenlos und unbegrenzt inkl. CSV-Bericht (⭐ Pro: Stapelprüfung über bis zu 200 Seiten + ein gemeinsamer CSV-Bericht) |
+| 🩺 **Link-Prüfung** | Prüft den HTTP-Status der Links und markiert defekte, blockierte, weitergeleitete und nicht erreichbare Links, dazu tote Anker (`#fragment` ohne passende id) und langsame Links (ab 2 s); alle Links einer Seite kostenlos (bis zu 2.000 Links pro Lauf, Rest mit „Weiter“) inkl. CSV-Bericht (⭐ Pro: Stapelprüfung über bis zu 200 Seiten + ein gemeinsamer CSV-Bericht) |
 | 🎯 **Keine Fehlalarme** | Server, die auf `HEAD` mit 404 antworten, während `GET` funktioniert, werden mit `GET` nachgeprüft — ein funktionierender Link wird nie als tot gemeldet |
 | 🚦 **Rücksichtsvolles Crawling** | Ausgehende Anfragen sind ratenbegrenzt und warten bei HTTP 429 automatisch ab, damit eine große Prüfung nicht wie ein Angriff aussieht |
 | 🔒 **Nur lokale Daten** | Scan-Ergebnisse nur im Browser-Speicher (beim Schließen der Seite gelöscht); gespeicherte Filter und Oberflächen-Einstellungen liegen im localStorage dieses Browsers und werden nie hochgeladen |
 | 🌍 **Mehrsprachig** | Unterstützt Englisch, Chinesisch, Japanisch, Deutsch, Spanisch, Französisch |
 | 🌙 **Dunkler Modus** | Folgt automatisch dem Systemfarbschema |
-| ⚡ **Leichtgewichtig** | Reines Vanilla JavaScript, null Abhängigkeiten, < 100KB Paket |
+| ⚡ **Leichtgewichtig** | Reines Vanilla JavaScript, null Abhängigkeiten, ca. 110 KB Paket |
 | 🏗️ **Manifest V3** | Verwendet `activeTab` + `scripting` + `storage` + `contextMenus` — minimale Berechtigungen |
 
 ---
@@ -41,10 +41,10 @@ Die meisten Link-Extraktions-Tools sind Online-Dienste, die den Seiteninhalt hoc
 
 | Plan | Funktionen |
 |------|-----------|
-| **Kostenlos** | Links scannen (inkl. Shadow Roots und iframes), optionale Ressourcen-Erfassung (Bilder, Skripte, Stylesheets, iframes, Medien), rel-/nofollow-/noopener-Erkennung, Echtzeit-DOM-Überwachung, Suche & Filter, gespeicherte Filter, Kopieren in mehreren Formaten, in Tabs öffnen, TXT-/JSON-/CSV-Export, dunkler Modus, Link-Prüfung aller Links einer Seite (unbegrenzt, inkl. CSV-Bericht) |
-| **⭐ Pro** | Stapelprüfung — prüft alle Links auf bis zu 200 Seiten pro Durchlauf, aus einer eingefügten URL-Liste oder einer Sitemap, und exportiert einen gemeinsamen CSV-Bericht mit Statuscodes, Weiterleitungszielen und Antwortzeiten; Anker, die auf andere Seiten desselben Durchlaufs zeigen, werden ebenfalls geprüft |
+| **Kostenlos** | Links scannen (inkl. Shadow Roots und iframes), rel-/nofollow-/noopener-Erkennung, Echtzeit-DOM-Überwachung, Suche & Filter, gespeicherte Filter, Kopieren in mehreren Formaten, in Tabs öffnen, TXT-/JSON-/CSV-Export, dunkler Modus, Link-Prüfung aller Links einer Seite (kostenlos, bis zu 2.000 Links pro Lauf, Rest mit „Weiter“, inkl. CSV-Bericht) |
+| **⭐ Pro** | **Asset-Scan** (Bilder, Skripte, Stylesheets, iframes, Medien), **automatische Sitemap-Erkennung** (findet robots.txt oder /sitemap.xml über die Website-Adresse) und **Stapelprüfung** — prüft Links auf bis zu 200 Seiten pro Durchlauf aus einer URL-Liste, einer Sitemap-URL oder einer Website-Adresse; vollständiger sortierbarer Bericht mit langsamen Links, Liste fehlgeschlagener Seiten, JSON-/CSV-Export, Verlauf (letzte 5 Läufe), Fortsetzen und Vergleich; Anker über Seitengrenzen werden ebenfalls geprüft |
 
-Alle Kernfunktionen, der **TXT-/JSON-/CSV-Export** und die **Link-Prüfung einer einzelnen Seite** (inkl. CSV-Bericht) sind für immer kostenlos. Die **Stapelprüfung über viele Seiten** erfordert eine VKT Pro-Lizenz.
+Alle Kernfunktionen, der **TXT-/JSON-/CSV-Export** und die **Link-Prüfung einer einzelnen Seite** (bis zu 2.000 Links pro Durchlauf, den Rest mit „Weiter“, inkl. CSV-Bericht) sind kostenlos. **Asset-Scan, automatische Sitemap-Erkennung und die Stapelprüfung über viele Seiten** erfordern eine Pro-Lizenz.
 
 - 🛒 Lizenz erhalten: `https://annmax1983.com/checkout?plugin=linkharvest`
 - ⚙ Aktivieren: LinkHarvest Popup öffnen → **⚙**-Button klicken → Lizenzschlüssel eingeben.
@@ -97,7 +97,7 @@ Alle Kernfunktionen, der **TXT-/JSON-/CSV-Export** und die **Link-Prüfung einer
    - 💾 Filterkombination als benannten Preset speichern und später per Klick erneut anwenden
    - 🌐 Gefilterte Links nacheinander in Hintergrund-Tabs öffnen (Verzögerung einstellbar)
 7. **Kopieren oder exportieren** — Links als URL-Liste, Markdown, HTML oder JSON Lines kopieren (kostenlos), TXT / JSON / CSV mit Häufigkeitszähler exportieren (kostenlos)
-8. **Link-Prüfung starten** — prüft den HTTP-Status der gefilterten Links und findet defekte, blockierte, weitergeleitete und nicht erreichbare Links; eine Seite ist kostenlos und unbegrenzt, Pro ergänzt die Stapelprüfung über bis zu 200 Seiten mit einem gemeinsamen CSV-Bericht
+8. **Link-Prüfung starten** — prüft den HTTP-Status der gefilterten Links und findet defekte, blockierte, weitergeleitete und nicht erreichbare Links; eine Seite ist kostenlos (bis zu 2.000 Links pro Lauf, den Rest mit „Weiter“). Pro ergänzt die Stapelprüfung über bis zu 200 Seiten (URL-Liste, Sitemap oder Website-Adresse mit automatischer Sitemap-Erkennung) mit sortierbarem Bericht, langsamen Links, Liste fehlgeschlagener Seiten, JSON-/CSV-Export, Verlauf, Fortsetzen und Vergleich. Auf der Ergebnisseite springt 🗺 **Sitemap scannen** direkt zum Sitemap-Tab; 🕘 **Verlauf** öffnet gespeicherte Läufe, setzt unterbrochene Läufe fort („Weiter“ oben im Bericht) und lässt dich über „Vergleichen mit“ einen beliebigen früheren Lauf wählen
 
 ---
 
